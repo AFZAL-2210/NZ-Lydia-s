@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Cafe SaaS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div id="nav-logo">Cafe Name</div>
+        <div class="nav-controls">
+            <div class="order-type-toggle">
+                <input type="radio" id="dine-in" name="order-type" value="dine-in" checked onchange="updateOrderType()">
+                <label for="dine-in">Dine In</label>
+                <input type="radio" id="takeaway" name="order-type" value="takeaway" onchange="updateOrderType()">
+                <label for="takeaway">Takeaway</label>
+            </div>
+            <button class="cart-btn" id="cart-button" onclick="toggleCart()">View Table (0)</button>
+        </div>
+    </header>
+
+    <div id="cart-panel" class="cart-panel hidden">
+        <div class="cart-header">
+            <h2 id="cart-title">Your Table</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-cart-msg">Your tray is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+            <button class="checkout-btn" onclick="processCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay hidden" onclick="toggleCart()"></div>
+
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-icon">🚧</div>
+            <h2>Coming Soon!</h2>
+            <p>Our online payment system is currently <strong>Under Construction</strong>.</p>
+            <button class="close-modal-btn" onclick="closeModal()">Got it, Thanks!</button>
+        </div>
+    </div>
+
+    <section id="hero-section">
+        <div class="glass-panel">
+            <h1 id="hero-title">Cafe Name</h1>
+            <p id="hero-subtitle">Cafe Tagline</p>
+        </div>
+    </section>
+
+    <main class="menu-container" id="menu-container">
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> <strong id="footer-cafe-name">Cafe Name</strong>. All rights reserved.</p>
+        <p class="saas-credit">Powered by NextGen Cafe Systems</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
